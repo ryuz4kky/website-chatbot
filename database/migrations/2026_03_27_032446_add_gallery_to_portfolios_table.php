@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::table('portfolios', function (Blueprint $table) {
+            $table->json('gallery')->nullable()->after('image');
+            $table->string('client')->nullable()->after('gallery');
+            $table->enum('status', ['draft', 'published'])->default('published')->after('client');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::table('portfolios', function (Blueprint $table) {
+            $table->dropColumn(['gallery', 'client', 'status']);
+        });
+    }
+};
